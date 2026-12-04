@@ -44,9 +44,6 @@ conda-meta/
 .jupyter/
 
 # Datasets & large data files
-data/
-datasets/
-*.csv
 *.tsv
 *.parquet
 *.feather
@@ -54,7 +51,6 @@ datasets/
 *.hdf5
 *.pkl
 *.pickle
-*.joblib
 *.npy
 *.npz
 *.arrow
@@ -66,7 +62,6 @@ datasets/
 !data/sample/
 
 # Model weights, checkpoints & artifacts
-models/
 checkpoints/
 weights/
 outputs/
