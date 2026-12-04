@@ -1,0 +1,113 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments & environment managers
+.env
+.env.*
+!.env.example
+venv/
+ENV/
+env/
+.venv/
+env.bak/
+venv.bak/
+conda-meta/
+.conda/
+
+# Jupyter Notebook & interactive runtimes
+.ipynb_checkpoints/
+*.nbconvert.ipynb
+.jupyter/
+
+# Datasets & large data files
+data/
+datasets/
+*.csv
+*.tsv
+*.parquet
+*.feather
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.joblib
+*.npy
+*.npz
+*.arrow
+*.orc
+*.avro
+*.sqlite
+*.db
+# Allow small sample data if needed
+!data/sample/
+
+# Model weights, checkpoints & artifacts
+models/
+checkpoints/
+weights/
+outputs/
+runs/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.pb
+*.tflite
+*.mlmodel
+*.bin
+*.gguf
+
+# Experiment tracking, logs & profiling
+logs/
+*.log
+wandb/
+mlruns/
+lightning_logs/
+catboost_info/
+tensorboard/
+tfevents*
+
+# Testing, coverage & linting caches
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+.mypy_cache/
+.ruff_cache/
+.dmypy.json
+dmypy.json
+
+# IDEs & OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
