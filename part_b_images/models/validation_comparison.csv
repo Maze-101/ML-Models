@@ -1,0 +1,4 @@
+Model,Training Version,Accuracy,Macro F1
+Logistic Regression,Original,0.8956043956043956,0.8111858282069451
+K-Means,Original Scaled,0.8923992673992674,0.6714421474497239
+KNN,Balanced Unscaled,0.8076923076923077,0.5724176379552652
