@@ -6,8 +6,8 @@ from pathlib import Path
 from skimage.feature import hog
 
 
-BASE_DIR = Path(__file__).resolve().parent
-MODELS_PATH = BASE_DIR / "models"
+BASE_DIR = Path(__file__).resolve().parent.parent
+MODELS_PATH = BASE_DIR / "models" / "images"
 
 IMG_SIZE = 64
 HIST_BINS = 32
