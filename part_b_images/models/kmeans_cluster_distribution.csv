@@ -1,0 +1,21 @@
+Cluster,apple,orange,Blackberry,Banana,Total,Mapped Class
+0,715,0,0,4,719,apple
+1,313,0,0,0,313,apple
+2,920,0,0,0,920,apple
+3,331,0,79,9,419,apple
+4,526,0,0,0,526,apple
+5,645,0,0,0,645,apple
+6,665,0,0,0,665,apple
+7,274,0,41,9,324,apple
+8,17,0,480,0,497,Blackberry
+9,0,0,0,72,72,Banana
+10,434,0,0,0,434,apple
+11,446,0,0,0,446,apple
+12,1359,0,0,8,1367,apple
+13,0,316,0,0,316,orange
+14,48,0,0,0,48,apple
+15,891,0,0,0,891,apple
+16,325,0,0,0,325,apple
+17,0,316,0,0,316,orange
+18,0,0,0,67,67,Banana
+19,45,468,0,0,513,orange
