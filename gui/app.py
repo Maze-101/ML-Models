@@ -92,13 +92,12 @@ if page == "Car Price Prediction":
                 "Wheel": wheel,
                 "Color": color,
                 "Airbags": air_bags,
+                "is_turbo": int(turbo)
             }
             car_df = pd.DataFrame([car_data])
             if model_choice == "KNN":
                 prediction = models["car_knn"].predict(car_df)
             else:
-                car_data["is_turbo"] = turbo
-                car_df = pd.DataFrame([car_data])
                 prediction = models["car_lr"].predict(car_df)
 
             st.success(f"Predicted Price: {prediction[0]:,.2f}")
