@@ -152,7 +152,7 @@ Text is cleaned into `cleaned_text`, then represented with word-level TF-IDF usi
 | Linear Regression (`sklearn.linear_model.LinearRegression`) | Ordinary Least Squares has no regularization hyperparameters to tune. Evaluated `fit_intercept=True` (default) on the validation set: MAE 8,738.52, RMSE 13,375.47, R² 0.4535. | `fit_intercept=True`; learned intercept 27,969.01 and 1,396 feature coefficients. Saved as a preprocessing + regression pipeline at `models/numerical/linear-regression.joblib`. |
 | KNN Regressor (`sklearn.neighbors.KNeighborsRegressor`) | Tuned `n_neighbors` over `{3, 5, 7, 9, 11, 15, 20, 25, 30, 40, 50, 60, 80, 100}` with `weights="distance"` and default Euclidean distance. Each candidate was scored on validation MAE; `k=9` was selected with validation MAE 5,601.01. | `n_neighbors=9`, `weights="distance"`, `metric="minkowski"` (`p=2`); final feature dimension 1,371. The notebook retrains on training plus validation data for test evaluation. GUI artifact: `models/numerical/knn.joblib`. |
 
-Both models use a `ColumnTransformer` fitted on training data only. Numeric fields are median-imputed and standardized; categorical fields are most-frequent-imputed and one-hot encoded. The resulting Linear Regression representation has 1,396 features (7 numeric and 1,389 categorical indicators). The KNN pipeline's final representation has 1,371 features.
+Both models use a `ColumnTransformer` fitted on training data only. Numeric fields are median-imputed and standardized; categorical fields are most-frequent-imputed and one-hot encoded. The resulting Linear Regression representation has 1,396 features (7 numeric and 1,389 categorical indicators). The KNN pipeline's final representation has 1,372 features.
 
 ### Part B
 
@@ -182,7 +182,7 @@ Both use the same training-only TF-IDF representation.
 | Model | MAE | RMSE | R² |
 |---|---:|---:|---:|
 | Linear Regression | 8,749.75 | 13,488.51 | 0.3904 |
-| KNN Regressor | 5,337.41 | 9,194.28 | 0.6138 |
+| KNN Regressor | 5,601,01 | 9,194.28 | 0.6138 |
 
 **Predicted vs Actual plots:**
 
