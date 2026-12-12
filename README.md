@@ -149,8 +149,8 @@ Text is cleaned into `cleaned_text`, then represented with word-level TF-IDF usi
 
 | Model | Search / selection on validation | Final configuration |
 |---|---|---|
-| Linear Regression (`sklearn.linear_model.LinearRegression`) | Ordinary Least Squares has no regularization hyperparameters to tune. Evaluated `fit_intercept=True` (default) on the validation set: MAE 8,738.52, RMSE 13,375.47, R² 0.4535. | `fit_intercept=True`; learned intercept 27,969.01 and 1,396 feature coefficients. Saved as a preprocessing + regression pipeline at `models/linear_regression_car_price.joblib`. |
-| KNN Regressor (`sklearn.neighbors.KNeighborsRegressor`) | Tuned `n_neighbors` over `{3, 5, 7, 9, 11, 15, 20, 25, 30, 40, 50, 60, 80, 100}` with `weights="distance"` and default Euclidean distance. Each candidate was fit on the training set and scored on validation MAE; `k=7` was selected (validation MAE 5,377.76, RMSE 9,145.32, R² 0.6179). | `n_neighbors=7`, `weights="distance"`, `metric="minkowski"` (`p=2`); final feature dimension 1,371. Retrained on training plus validation data and evaluated once on test. Saved as a preprocessing + regression pipeline at `models/knn_model.joblib`. |
+| Linear Regression (`sklearn.linear_model.LinearRegression`) | Ordinary Least Squares has no regularization hyperparameters to tune. Evaluated `fit_intercept=True` (default) on the validation set: MAE 8,738.52, RMSE 13,375.47, R² 0.4535. | `fit_intercept=True`; learned intercept 27,969.01 and 1,396 feature coefficients. Saved as a preprocessing + regression pipeline at `models/numerical/linear-regression.joblib`. |
+| KNN Regressor (`sklearn.neighbors.KNeighborsRegressor`) | Tuned `n_neighbors` over `{3, 5, 7, 9, 11, 15, 20, 25, 30, 40, 50, 60, 80, 100}` with `weights="distance"` and default Euclidean distance. Each candidate was scored on validation MAE; `k=9` was selected with validation MAE 5,601.01. | `n_neighbors=9`, `weights="distance"`, `metric="minkowski"` (`p=2`); final feature dimension 1,371. The notebook retrains on training plus validation data for test evaluation. GUI artifact: `models/numerical/knn.joblib`. |
 
 Both models use a `ColumnTransformer` fitted on training data only. Numeric fields are median-imputed and standardized; categorical fields are most-frequent-imputed and one-hot encoded. The resulting Linear Regression representation has 1,396 features (7 numeric and 1,389 categorical indicators). The KNN pipeline's final representation has 1,371 features.
 
@@ -182,7 +182,7 @@ Both use the same training-only TF-IDF representation.
 | Model | MAE | RMSE | R² |
 |---|---:|---:|---:|
 | Linear Regression | 8,749.75 | 13,488.51 | 0.3904 |
-| KNN Regressor | 5,377.76 | 9,145.33 | 0.6179 |
+| KNN Regressor | 5,337.41 | 9,194.28 | 0.6138 |
 
 **Predicted vs Actual plots:**
 
@@ -245,13 +245,15 @@ Test silhouette score: **0.0402** (17 active clusters). Cluster-to-label mapping
 | Linear SVM | ham | 0.99 | 1.00 | 0.99 | 673 |
 | Linear SVM | spam | 1.00 | 0.89 | 0.94 | 88 |
 
+Test accuracy is **0.9869** for both Logistic Regression and Linear SVM (rounded to 0.99 in the classification reports). From the saved predictions, the confusion matrices in ham/spam order are Logistic Regression `[[671, 2], [8, 80]]` and Linear SVM `[[673, 0], [10, 78]]` (rows are actual; columns are predicted).
+
 ![text classification confusion matrix](assets/text/confusion_matrix.png)
 
 ## 5. Comparison and discussion
 
 ### Part A
 
-KNN performs better on the held-out test set: its MAE is about 38.5% lower, RMSE about 32.2% lower, and R² is higher by 0.2275. This indicates that local similarity in the processed vehicle feature space captures price patterns better than a single linear relationship. Both models still have substantial error, and RMSE being higher than MAE indicates some larger residuals. The plots show the distribution of under- and over-predictions.
+KNN performs better on the held-out test set: its MAE is about 39.0% lower, RMSE about 31.8% lower, and R² is higher by 0.2234. This indicates that local similarity in the processed vehicle feature space captures price patterns better than a single linear relationship. Both models still have substantial error, and RMSE being higher than MAE indicates some larger residuals. The plots show the distribution of under- and over-predictions.
 
 ### Part B
 
@@ -259,7 +261,7 @@ Logistic Regression is the strongest overall image classifier, with the highest 
 
 ### Part C
 
-Both text models achieve approximately 99% accuracy. Logistic Regression identifies spam with 91% recall versus 89% for Linear SVM, while SVM's spam precision is 1.00 versus 0.98. Their ham scores are almost identical. The primary observed error pattern is missed spam (false negatives), especially for SVM; exact confusion counts are not available in the saved output.
+Both text models achieve 98.69% accuracy. Logistic Regression identifies spam with 90.91% recall versus 88.64% for Linear SVM, while SVM's spam precision is 1.00 versus 0.9756 for Logistic Regression. Their ham scores are almost identical. The primary observed error pattern is missed spam (false negatives), especially for SVM: Logistic Regression misses 8 of 88 spam messages and Linear SVM misses 10.
 
 ## 6. GUI prediction screenshots
 
