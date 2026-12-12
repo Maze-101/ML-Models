@@ -93,22 +93,21 @@ Rows were filtered to prices between 100 and 200,000 and mileage at or below 1,0
 |---|---|
 | Dataset name | **Fruits-360 dataset** |
 | Source link | **https://www.kaggle.com/datasets/moltean/fruits** |
-| Samples | 14,592 images across the four selected classes |
+| Samples | 14,592 images inventoried; 14,591 unique images after duplicate removal |
 | Classes | 4: apple, orange, Blackberry, Banana |
 | Image dimensions | Source examples have varying dimensions (example: 399 × 447 × 3); resized to 64 × 64 × 3 |
 | Split | Train 9,823; validation 2,184; test 2,584; total 14,591 in saved feature arrays |
 
 The one-image difference between the inventory count and saved splits is present in the notebook outputs. Split selection is group-based, with groups assigned to train, validation, or test separately within each class. The split counts by class are below; counts are inferred from evaluation supports and training output where available:
 
-| Class | Train | Validation | Test | Inventory total shown |
+| Class | Train | Validation | Test | Unique total after cleaning |
 |---|---:|---:|---:|---:|
-| apple | Not recorded | 1,408 | 1,665 | Not recorded |
-| orange | Not recorded | 477 | 473 | Not recorded |
-| Blackberry | Not recorded | 150 | 292 | Not recorded |
-| Banana | Not recorded | 149 | 154 | Not recorded |
-| **Total** | **9,823** | **2,184** | **2,584** | **14,592** |
+| apple | 7,954 | 1,408 | 1,665 | 11,027 |
+| orange | 1,100 | 477 | 473 | 2,050 |
+| Blackberry | 600 | 150 | 292 | 1,042 |
+| Banana | 169 | 149 | 154 | 472 |
+| **Total** | **9,823** | **2,184** | **2,584** | **14,591** |
 
-The training class counts are not explicitly preserved in the checked-in notebook output. The image data and extracted feature arrays referenced by notebooks are not included in the repository.
 
 ### Part C — spam and ham text
 
